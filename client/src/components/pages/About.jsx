@@ -51,7 +51,7 @@ const About = () => {
             </div>
             <div className="about-stat-box">
               <strong>Team 22</strong>
-              <span>Tata Motors Cohort</span>
+              <span>Tata Motors Internship</span>
             </div>
           </div>
         </section>
