@@ -2,16 +2,85 @@
 @tailwind components;
 @tailwind utilities;
 
-/* Global Reset and Dark Theme */
-* {
+:root {
+  --bg-canvas: #070b14;
+  --bg-surface: #0d1424;
+  --bg-card: rgba(17, 25, 44, 0.84);
+  --bg-elevated: #17223b;
+  --border-subtle: rgba(148, 163, 184, 0.14);
+  --border-strong: rgba(56, 189, 248, 0.35);
+  --text-primary: #f8fafc;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+  --accent-cyan: #38bdf8;
+  --accent-indigo: #818cf8;
+  --accent-emerald: #34d399;
+  --accent-amber: #fbbf24;
+  --accent-rose: #fb7185;
+  --shadow-card: 0 18px 45px rgba(2, 6, 23, 0.55);
+  --radius-lg: 16px;
+  --radius-md: 12px;
+  --radius-sm: 8px;
+}
+
+*,
+*::before,
+*::after {
   margin: 0;
   padding: 0;
   box-sizing: border-box;
 }
 
-html, body, #root {
-  height: 100%;
-  background-color: #0f172a; /* Dark blue-gray */
-  color: #f8fafc; /* Soft white */
-  font-family: 'Segoe UI', sans-serif;
+html,
+body,
+#root {
+  min-height: 100%;
+  width: 100%;
+  background-color: var(--bg-canvas);
+  color: var(--text-primary);
+  font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  line-height: 1.55;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+body {
+  background-image:
+    radial-gradient(circle at 12% 0%, rgba(56, 189, 248, 0.11), transparent 36%),
+    radial-gradient(circle at 88% 12%, rgba(129, 140, 248, 0.1), transparent 34%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.06), transparent 45%);
+  background-attachment: fixed;
+}
+
+h1,
+h2,
+h3,
+h4 {
+  font-family: "Plus Jakarta Sans", "Inter", sans-serif;
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+/* Scrollbar polish */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: #0b1120;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #27354f;
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3b4f73;
 }

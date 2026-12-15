@@ -1,58 +1,169 @@
-
-.csv-uploader-container {
+.uploader-card {
   display: flex;
-  justify-content: center;
-  align-items: center;
-  padding: 40px 20px;
+  flex-direction: column;
+  gap: 16px;
 }
 
-.csv-uploader-box {
-  background-color: #1e293b;
-  padding: 30px 40px;
-  border-radius: 10px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.5);
-  max-width: 400px;
-  width: 100%;
-  text-align: center;
-  border: 1px solid #334155;
+.uploader-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 
-.csv-title {
-  text-align: left;
-  font-size: 24px;
-  font-weight: bold;
-  margin-bottom: 20px;
+.uploader-header h3 {
+  font-size: 1.12rem;
   color: #f8fafc;
-  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
 }
 
-.csv-input {
-  width: 100%;
-  padding: 10px;
-  margin-bottom: 20px;
-  border-radius: 6px;
-  border: 1px solid #475569;
-  background-color: #0f172a;
-  color: #f1f5f9;
-  font-size: 14px;
-  font-family: inherit;
-  cursor: pointer;
+.uploader-header p {
+  font-size: 0.85rem;
+  color: #94a3b8;
+  margin-top: 2px;
 }
 
-.csv-upload-button {
-  background-color: #38bdf8;
-  color: #000;
-  border: none;
-  padding: 12px 20px;
-  font-size: 16px;
+.sample-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.sample-btn {
+  background: rgba(56, 189, 248, 0.1);
+  color: #7dd3fc;
+  border: 1px solid rgba(56, 189, 248, 0.28);
+  border-radius: 8px;
+  padding: 6px 11px;
+  font-size: 0.78rem;
   font-weight: 600;
-  border-radius: 6px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-  width: 100%;
+  transition: all 0.2s ease;
 }
 
-.csv-upload-button:hover {
-  background-color: #0ea5e9;
-  color: white;
+.sample-btn:hover:not(:disabled) {
+  background: rgba(56, 189, 248, 0.2);
+  border-color: rgba(56, 189, 248, 0.55);
+  color: #f8fafc;
+}
+
+.sample-btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.dropzone {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 26px 18px;
+  border-radius: 12px;
+  border: 1.5px dashed rgba(148, 163, 184, 0.28);
+  background: rgba(7, 11, 20, 0.55);
+  cursor: pointer;
+  text-align: center;
+  transition: all 0.2s ease;
+}
+
+.dropzone:hover,
+.dropzone.is-dragging {
+  border-color: #38bdf8;
+  background: rgba(56, 189, 248, 0.07);
+}
+
+.dropzone.has-file {
+  border-color: rgba(52, 211, 153, 0.55);
+  background: rgba(52, 211, 153, 0.06);
+}
+
+.hidden-file-input {
+  display: none;
+}
+
+.dropzone-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 12px;
+  background: rgba(56, 189, 248, 0.12);
+  color: #38bdf8;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.dropzone-prompt {
+  font-size: 0.92rem;
+  color: #cbd5e1;
+}
+
+.browse-link {
+  color: #38bdf8;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.dropzone-file-info {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.dropzone-file-info strong {
+  color: #f8fafc;
+  font-size: 0.94rem;
+}
+
+.dropzone-file-info span {
+  color: #34d399;
+  font-size: 0.8rem;
+}
+
+.uploader-footer {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.upload-submit-btn {
+  width: 100%;
+  padding: 12px 18px;
+  border: none;
+  border-radius: 10px;
+  background: linear-gradient(135deg, #38bdf8, #6366f1);
+  color: #07101f;
+  font-weight: 700;
+  font-size: 0.94rem;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.upload-submit-btn:hover:not(:disabled) {
+  transform: translateY(-1px);
+  box-shadow: 0 10px 24px rgba(56, 189, 248, 0.28);
+}
+
+.upload-submit-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.upload-status {
+  font-size: 0.84rem;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+.upload-status.is-success {
+  background: rgba(52, 211, 153, 0.12);
+  border: 1px solid rgba(52, 211, 153, 0.3);
+  color: #6ee7b7;
+}
+
+.upload-status.is-error {
+  background: rgba(251, 113, 133, 0.12);
+  border: 1px solid rgba(251, 113, 133, 0.3);
+  color: #fda4af;
 }

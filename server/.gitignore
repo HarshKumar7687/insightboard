@@ -16,3 +16,8 @@ yarn-error.log*
 # Editor settings
 .vscode/
 .idea/
+
+# Runtime uploads and local fallback data
+uploads/
+data/
+

@@ -1,111 +1,102 @@
 import React from "react";
 import Navbar from "../Navbar";
+import "./About.css";
+
+const teamMembers = [
+  { id: 1, name: "Harsh Kumar", college: "Siksha O Anusandhan", accent: "cyan" },
+  { id: 2, name: "Ansh Chauhan", college: "Siksha O Anusandhan", accent: "indigo" },
+  { id: 3, name: "Harsh Kumar", college: "Siksha O Anusandhan", accent: "emerald" },
+  { id: 4, name: "Souvik Ghosh", college: "Arka Jain University", accent: "amber" },
+  { id: 5, name: "Aaradhya Prasad", college: "Siksha O Anusandhan", accent: "pink" },
+  { id: 6, name: "Bishakha Sharma", college: "Haldia Institute of Technology", accent: "violet" },
+  { id: 7, name: "Anikesh", college: "NIT Jamshedpur", accent: "teal" },
+  { id: 8, name: "Ayush Yadav", college: "Kalinga University", accent: "blue" },
+];
+
+const techStack = ["React", "Vite", "Chart.js", "Node.js", "Express", "MongoDB", "SheetJS", "jsPDF"];
 
 const About = () => {
   return (
     <>
-     <Navbar />
-    <div style={styles.container}>
-      <h1 style={styles.heading}>About Us</h1>
-      <p style={styles.text}>
-        We are <strong>Team 22</strong>, building this project as part of an internship for <strong>Tata Motors</strong>.
-      </p>
+      <Navbar />
+      <main className="about-shell">
+        <section className="about-hero">
+          <div className="about-hero-content">
+            <span className="about-pill">Team 22 • Tata Motors Internship</span>
+            <h1>Built to make spreadsheet intelligence effortless.</h1>
+            <p>
+              We are <strong>Team 22</strong>, developing <strong>InsightBoard</strong> as part of
+              an engineering internship project for <strong>Tata Motors</strong>. Our goal is to
+              transform raw CSV and Excel files into grouped visual analytics, searchable tables,
+              and ready-to-share reports in seconds.
+            </p>
 
-      <h2 style={styles.subheading}>Our Team</h2>
+            <div className="about-tech-row" aria-label="Technology Stack">
+              {techStack.map((tech) => (
+                <span key={tech} className="tech-chip">
+                  {tech}
+                </span>
+              ))}
+            </div>
+          </div>
 
-      <table style={styles.table}>
-        <thead>
-          <tr>
-            <th style={styles.th}>Name</th>
-            <th style={styles.th}>College</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td style={styles.td}>Harsh Kumar</td>
-            <td style={styles.td}>Siksha O Anusandhan</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Ansh Chauhan</td>
-            <td style={styles.td}>Siksha O Anusandhan</td>
-          </tr>
-          <tr>
-             <td style={styles.td}>Harsh Kumar</td>
-            <td style={styles.td}>Siksha O Anusandhan</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Souvik Ghosh</td>
-            <td style={styles.td}>Arka Jain University</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Aaradhya Prasad</td>
-            <td style={styles.td}>Siksha O Anusandhan</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Bishakha Sharma</td>
-            <td style={styles.td}>Haldia Institute of Technology</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Anikesh</td>
-            <td style={styles.td}>NIT Jamshedpur</td>
-          </tr>
-          <tr>
-            <td style={styles.td}>Ayush Yadav</td>
-            <td style={styles.td}>Kalinga University</td>
-          </tr>
-        </tbody>
-      </table>
-    </div>
+          <div className="about-stats-panel">
+            <div className="about-stat-box">
+              <strong>08</strong>
+              <span>Team Members</span>
+            </div>
+            <div className="about-stat-box">
+              <strong>05</strong>
+              <span>Universities Represented</span>
+            </div>
+            <div className="about-stat-box">
+              <strong>Team 22</strong>
+              <span>Tata Motors Cohort</span>
+            </div>
+          </div>
+        </section>
+
+        <section className="about-roster-section">
+          <div className="roster-header">
+            <div>
+              <span className="roster-eyebrow">Meet the Builders</span>
+              <h2>Team 22 Roster</h2>
+            </div>
+            <span className="roster-count">{teamMembers.length} Contributors</span>
+          </div>
+
+          <div className="roster-grid">
+            {teamMembers.map((member, index) => (
+              <article key={member.id} className={`member-card accent-${member.accent}`}>
+                <div className="member-card-top">
+                  <div className="member-avatar">
+                    {member.name
+                      .split(" ")
+                      .map((part) => part[0])
+                      .join("")
+                      .slice(0, 2)
+                      .toUpperCase()}
+                  </div>
+                  <span className="member-index">#{String(index + 1).padStart(2, "0")}</span>
+                </div>
+
+                <div className="member-body">
+                  <h3>{member.name}</h3>
+                  <p className="member-college">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                      <path d="M22 10v6M2 10l10-5 10 5-10 5z" strokeLinecap="round" strokeLinejoin="round" />
+                      <path d="M6 12v5c3 3 9 3 12 0v-5" strokeLinecap="round" strokeLinejoin="round" />
+                    </svg>
+                    <span>{member.college}</span>
+                  </p>
+                </div>
+              </article>
+            ))}
+          </div>
+        </section>
+      </main>
     </>
   );
-};
-
-const styles = {
-  container: {
-    padding: "40px 20px",
-    maxWidth: "900px",
-    margin: "0 auto",
-    color: "#f8fafc",
-    fontFamily: "'Segoe UI', sans-serif"
-  },
-  heading: {
-    fontSize: "2.5rem",
-    marginBottom: "20px",
-    borderBottom: "2px solid #38bdf8",
-    paddingBottom: "10px"
-  },
-  subheading: {
-    fontSize: "1.5rem",
-    marginTop: "30px",
-    marginBottom: "16px",
-    color: "#38bdf8"
-  },
-  text: {
-    fontSize: "1.2rem",
-    lineHeight: "1.7",
-    marginBottom: "20px"
-  },
-  table: {
-    width: "100%",
-    borderCollapse: "collapse",
-    backgroundColor: "#1e293b",
-    borderRadius: "8px",
-    overflow: "hidden",
-    boxShadow: "0 4px 12px rgba(0, 0, 0, 0.5)"
-  },
-  th: {
-    padding: "12px 16px",
-    borderBottom: "1px solid #334155",
-    backgroundColor: "#334155",
-    textAlign: "left",
-    color: "#f8fafc",
-    fontWeight: "600"
-  },
-  td: {
-    padding: "12px 16px",
-    borderBottom: "1px solid #334155",
-    color: "#e2e8f0"
-  }
 };
 
 export default About;
